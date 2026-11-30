@@ -1,0 +1,52 @@
+tools:
+  web_search:
+    enabled: true
+    provider: "duckduckgo"
+    rate_limit_rpm: 30
+    timeout_seconds: 15
+
+  fetch_page:
+    enabled: true
+    timeout_seconds: 20
+    max_chars: 25000
+
+  semantic_scholar:
+    enabled: true
+    base_url: "https://api.semanticscholar.org/graph/v1"
+    rate_limit_rpm: 60
+    timeout_seconds: 15
+
+  crossref:
+    enabled: true
+    base_url: "https://api.crossref.org"
+    rate_limit_rpm: 60
+    timeout_seconds: 15
+
+  openalex:
+    enabled: true
+    base_url: "https://api.openalex.org"
+    rate_limit_rpm: 60
+    timeout_seconds: 15
+
+  arxiv:
+    enabled: true
+    base_url: "http://export.arxiv.org/api/query"
+    rate_limit_rpm: 30
+    timeout_seconds: 20
+
+  pubmed:
+    enabled: true
+    base_url: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+    rate_limit_rpm: 30
+    timeout_seconds: 15
+
+  code_runner:
+    enabled: true
+    timeout_seconds: 30
+    working_dir: "data/exports"
+
+  file_io:
+    enabled: true
+    allowed_roots:
+      - "memory"
+      - "data"

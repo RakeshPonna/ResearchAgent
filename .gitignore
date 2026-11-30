@@ -1,0 +1,19 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+memory/projects/*
+!memory/projects/.gitkeep
+memory/vector/*
+!memory/vector/.gitkeep
+memory/sessions/*
+!memory/sessions/.gitkeep
+data/sources/*
+data/exports/*
+.DS_Store
+
+# Frontend dependencies and generated build output
+ui/node_modules/
+ui/dist/
+ui/*.tsbuildinfo

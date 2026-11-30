@@ -1,0 +1,91 @@
+# Agent definitions: role, model, temperature, max_tokens, tools allowed
+# Model router: switch between gateway, grok, or future providers without code changes
+model_router:
+  active_provider: "${LLM_PROVIDER:-gateway}"
+  providers:
+    gateway:
+      base_url: "${GATEWAY_BASE_URL:-http://127.0.0.1:31415/v1}"
+      auth_scheme: "${GATEWAY_AUTH_SCHEME:-x-api-key}"
+      api_key_env: "GATEWAY_API_KEY"
+      model: "${MODEL_NAME:-claude-sonnet-4-5}"
+    grok:
+      base_url: "${LLM_BASE_URL:-https://api.groq.com/openai/v1}"
+      auth_scheme: "bearer"
+      api_key_env: "GROK_API_KEY"
+      fallback_api_key_env: "GROQ_API_KEY"
+      model: "${MODEL_NAME:-claude-sonnet-4-5}"
+
+# Legacy fallback preserved for compatibility
+default_provider:
+  base_url: "${LLM_BASE_URL:-https://api.groq.com/openai/v1}"
+  api_key_env: "GROK_API_KEY"
+  fallback_api_key_env: "GROQ_API_KEY"
+  model: "${MODEL_NAME:-openai/gpt-oss-120b}"
+
+skills:
+  external_dir: "${SKILLS_DIR:-/Users/rakeshponna/Documents/Skill agents}"
+
+agents:
+  research-agent:
+    role: "Lead research analyst and investigative journalist"
+    prompt_path: "prompts/system/research-agent.md"
+    model: "${MODEL_NAME:-claude-sonnet-4-5}"
+    temperature: 0.2
+    max_tokens: 4096
+    tools:
+      - web_search
+      - fetch_page
+      - semantic_scholar
+      - crossref
+      - openalex
+      - arxiv
+      - pubmed
+      - code_runner
+      - file_io
+
+  literature-agent:
+    role: "Academic literature discovery and citation mining"
+    prompt_path: "prompts/subagents/literature-agent.md"
+    model: "${MODEL_NAME:-claude-sonnet-4-5}"
+    temperature: 0.1
+    max_tokens: 4096
+    tools:
+      - semantic_scholar
+      - crossref
+      - openalex
+      - arxiv
+      - pubmed
+      - fetch_page
+      - file_io
+
+  data-agent:
+    role: "Quantitative analysis and reproducible plotting"
+    prompt_path: "prompts/subagents/data-agent.md"
+    model: "${MODEL_NAME:-claude-sonnet-4-5}"
+    temperature: 0.1
+    max_tokens: 4096
+    tools:
+      - code_runner
+      - file_io
+
+  factcheck-agent:
+    role: "Independent claim verification and source cross-checking"
+    prompt_path: "prompts/subagents/factcheck-agent.md"
+    model: "${MODEL_NAME:-claude-sonnet-4-5}"
+    temperature: 0.0
+    max_tokens: 2048
+    tools:
+      - web_search
+      - fetch_page
+      - semantic_scholar
+      - crossref
+      - openalex
+
+  editor-agent:
+    role: "Report structure, prose polish, and citation formatting"
+    prompt_path: "prompts/subagents/editor-agent.md"
+    model: "${MODEL_NAME:-claude-sonnet-4-5}"
+    temperature: 0.3
+    max_tokens: 4096
+    tools:
+      - file_io

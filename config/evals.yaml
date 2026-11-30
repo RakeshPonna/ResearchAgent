@@ -1,0 +1,12 @@
+evals:
+  golden_dir: "evals/golden/cases"
+  rubrics_dir: "evals/rubrics"
+  reports_dir: "evals/reports"
+  metrics:
+    - citation_coverage
+    - source_authority
+    - calibration_labels
+    - structure_compliance
+  thresholds:
+    citation_coverage: 0.90
+    structure_compliance: 1.00

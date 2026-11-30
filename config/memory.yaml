@@ -1,0 +1,11 @@
+memory:
+  working:
+    max_sources_tracked: 200
+  files:
+    projects_dir: "memory/projects"
+    sessions_dir: "memory/sessions"
+  vector:
+    index_dir: "memory/vector"
+    chunk_size: 800
+    chunk_overlap: 120
+    top_k: 5

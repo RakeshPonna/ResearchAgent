@@ -1,0 +1,10 @@
+mcp_servers:
+  academic-search:
+    enabled: false
+    command: "python"
+    args:
+      - "mcp-servers/academic-search/server.py"
+    env: {}
+    tool_allowlist:
+      - "search_papers"
+      - "get_paper_details"
